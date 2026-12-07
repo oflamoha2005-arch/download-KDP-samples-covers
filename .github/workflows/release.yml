@@ -1,0 +1,45 @@
+name: Build & Publish Chrome Extension Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package Chrome Extension ZIP
+        run: |
+          VERSION="${GITHUB_REF_NAME}"
+          ZIP_NAME="kdp-samples-exporter-${VERSION}.zip"
+          zip -r "$ZIP_NAME" \
+            manifest.json \
+            background/service_worker.js \
+            content/amazon_page.js \
+            content/styles.css \
+            icons/ \
+            lib/ \
+            popup/
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.ZIP_NAME }}
+          name: "KDP Samples Exporter ${{ github.ref_name }}"
+          body: |
+            ### KDP Samples & Covers Exporter (${{ github.ref_name }})
+
+            #### How to Install
+            1. Download **`${{ env.ZIP_NAME }}`** below and unzip it into a folder.
+            2. Open Google Chrome and go to `chrome://extensions/`.
+            3. Enable **Developer mode** (top-right toggle).
+            4. Click **Load unpacked** and select the unzipped folder.
+          generate_release_notes: true

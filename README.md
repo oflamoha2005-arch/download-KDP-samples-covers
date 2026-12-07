@@ -24,17 +24,18 @@ Exports inside book sample pages directly into merged **PDF** or **PNG (ZIP)** a
 
 ## 🚀 Installation
 
-1. Clone or download this repository:
+### Option 1: Download Latest Release (Recommended)
+1. Download the latest `.zip` from **[GitHub Releases](https://github.com/oflamoha2005-arch/download-KDP-samples-covers/releases/latest)** and extract it into a folder.
+2. Open Google Chrome and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** using the toggle switch in the top-right corner.
+4. Click **Load unpacked** and select the extracted folder (containing `manifest.json`).
+
+### Option 2: Clone Repository
+1. Clone this repository:
    ```bash
    git clone https://github.com/oflamoha2005-arch/download-KDP-samples-covers.git
    ```
-2. Open Google Chrome and navigate to:
-   ```text
-   chrome://extensions/
-   ```
-3. Enable **Developer mode** using the toggle switch in the top-right corner.
-4. Click **Load unpacked** and select this directory (the folder containing `manifest.json`).
-5. The **KDP Samples Exporter** extension is now installed and ready to use!
+2. Open `chrome://extensions/`, enable **Developer mode**, click **Load unpacked**, and select the cloned folder.
 
 ---
 
